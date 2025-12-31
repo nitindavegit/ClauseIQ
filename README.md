@@ -1,181 +1,238 @@
 # ClauseIQ – AI-Powered Multi-Agent Contract Risk Analyzer
 
-ClauseIQ is an AI-driven, multi-agent system that automates contract review by extracting clauses, evaluating legal and financial risks, and generating executive-ready summaries — all within minutes.
+<div align="center">
 
-It is designed for founders, procurement teams, legal-ops professionals, and decision-makers who need clarity **before signing** contracts, without spending hours on manual review.
+[![License: CC BY 4.0](https://img.shields.io/badge/License-CC%20BY%204.0-lightgrey.svg)](https://creativecommons.org/licenses/by/4.0/)
+[![Made with Google ADK](https://img.shields.io/badge/Built%20with-Google%20ADK-4285F4?logo=google)](https://github.com/google/adk)
+[![Model: Gemini 2.5 Flash Lite](https://img.shields.io/badge/Model-Gemini%202.5%20Flash%20Lite-orange)](https://ai.google.dev/)
 
----
+**Transform contract review from hours to minutes with intelligent multi-agent AI**
 
-## 🚀 Problem Statement
-
-Contract review is slow, tedious, and expensive.
-
-Organizations signing vendor agreements, SaaS licenses, NDAs, and partnership contracts must identify legal and financial risks before approval. This traditionally requires manual, clause-by-clause reading by legal experts — a process that does not scale.
-
-As a result:
-- Teams spend hours reviewing documents
-- Risky clauses are often overlooked
-- Contracts are signed with hidden liabilities
-- Legal and procurement teams become bottlenecks
-
-Manual review does not scale. More contracts mean more risk and more delays.
+</div>
 
 ---
 
-## 💡 Solution Overview
+## 🧾 Problem Statement
 
-**ClauseIQ** applies a **multi-agent AI architecture** to automate contract understanding.
+Contract review is **slow, tedious, and expensive**. Organizations signing vendor agreements, SaaS licenses, NDAs, and partnership contracts must identify legal and financial risks before approval — but this requires time, legal expertise, and manual effort.
 
-When a user uploads a contract PDF, ClauseIQ automatically:
+Reading each clause word-by-word, identifying obligations, renewal traps, liability exposure, confidentiality terms, and negotiating leverage is mentally exhausting.
 
-1. Extracts and structures contract clauses  
-2. Evaluates legal and financial risks per clause  
-3. Generates an executive-level summary for decision-makers  
+**The Result:**
+- Teams spend hours reviewing documents, or
+- Sign contracts without fully understanding their exposure
+- Leading to harmful financial commitments, unlimited liabilities, and operational risks
 
-Users can then ask grounded follow-up questions such as:
-- *Which clauses are high risk?*
-- *What should we renegotiate?*
-- *Explain the indemnification clause*
-
-ClauseIQ maintains **session memory**, ensuring answers are strictly based on the uploaded contract — not hallucinations.
+Manual review makes it impossible to scale: more contracts means more delays, more risk, and increased workload for legal and procurement teams.
 
 ---
 
-## 🧠 Multi-Agent Architecture
+## 💡 Solution
 
-ClauseIQ is built using **Google’s Agent Development Kit (ADK)**.  
-It is not a single monolithic model, but a **team of specialized agents** coordinated by a Root Agent.
+**ClauseIQ** applies multi-agent AI to automate contract understanding. A user uploads a PDF, and the system performs three core steps automatically:
+
+1. **Extract clauses** from the contract and structure them into categories
+2. **Evaluate legal and financial risks**
+3. **Generate an executive summary** targeted at business decision-makers
+
+Users can also ask follow-up questions such as:
+- *"Which clauses are high risk?"*
+- *"What should we renegotiate?"*
+- *"Explain the indemnification clause"*
+
+ClauseIQ stores memory across the session, enabling grounded follow-up answers based strictly on the uploaded contract rather than hallucination. This turns contract review into a fast, scalable workflow that empowers decision-makers with clarity before signing.
+
+---
+
+## 🏗 Architecture
+
+ClauseIQ is a **multi-agent system** built using Google's Agent Development Kit (ADK). It is not a single general model — instead, it is a **team of specialized agents** coordinated by a central orchestrator.
 
 | Agent | Responsibility |
-|------|----------------|
-| Extractor Agent | Reads PDFs and extracts structured clauses |
-| Risk Analyst Agent | Evaluates legal & financial risk per clause |
-| Reporter Agent | Generates executive-style summaries |
-| Root Agent | Orchestrates agents and handles user queries |
+|-------|----------------|
+| **Extractor Agent** | Reads PDF artifacts and extracts structured clauses |
+| **Risk Analyst Agent** | Evaluates risk level and business/legal exposure for each clause |
+| **Reporter Agent** | Writes an executive-style summary for business leadership |
+| **Root Agent** | Manages delegation and answers follow-up questions |
 
----
+### 🔹 Extractor Agent
 
-## 🔹 Agent Responsibilities
+Reads the uploaded PDF using ADK's artifact loader and returns structured JSON with:
+- Clause ID
+- Title
+- Content
+- Category (payment, termination, liability, IP, confidentiality, renewal, indemnification, warranty, general)
 
-### 🧾 Extractor Agent
-- Reads uploaded PDF using ADK artifact loader
-- Outputs structured JSON:
-  - Clause ID
-  - Title
-  - Content
-  - Category (payment, termination, liability, IP, etc.)
+### 🔹 Risk Analyst Agent
 
-### ⚠️ Risk Analyst Agent
-- Analyzes each clause for business and legal exposure
-- Assigns risk levels: **Low / Medium / High**
-- Identifies issues such as:
-  - Unlimited liability
-  - Auto-renewal traps
-  - One-sided indemnities
-  - Perpetual IP rights
-  - Penalty clauses
-- Provides renegotiation recommendations
+Analyzes each clause to determine risk level (low, medium, high) with justification — such as:
+- Unlimited liability
+- Auto-renewal
+- Penalty clauses
+- Perpetual IP rights
 
-### 📊 Reporter Agent
-- Synthesizes extracted data into a **business-friendly executive summary**
-- Highlights:
-  - Overall risk profile
-  - Critical issues
-  - Negotiation redlines
+Provides recommendations for each risk identified.
 
-### 🧠 Root Agent
-- User-facing coordinator
-- Executes pipeline automatically after PDF upload
-- Handles follow-up questions using session memory
-- Prevents re-processing of documents
+### 🔹 Reporter Agent
+
+Synthesizes clause and risk data into a concise executive summary written for non-legal business audiences. It highlights risk distribution and negotiation talking points.
+
+### 🔹 Root Agent
+
+Acts as the user-facing coordinator. It:
+- Launches the pipeline automatically after PDF upload
+- Enables follow-up conversations
+- Leverages ADK memory, tools, and session state to avoid repeated processing
+- Grounds answers in the uploaded contract
 
 ---
 
 ## 🛠 Tools & Utilities
 
-ClauseIQ leverages ADK tools for grounded reasoning:
+ClauseIQ uses three ADK tools to support specialized reasoning:
 
 | Tool | Purpose |
-|----|--------|
-| `load_artifacts_tool` | Reads uploaded contract PDFs |
-| `load_memory_tool` | Stores clauses, risks, and summaries |
-| `GoogleSearchTool` | Optional external legal/factual lookups |
+|------|---------|
+| `load_artifacts_tool` | Reads the uploaded contract PDF |
+| `load_memory_tool` | Remembers extracted clauses, risks, and summaries across queries |
+| `google_search_tool` | Optional external factual research if needed |
+
+By combining tools with specialized agents, ClauseIQ converts:
+
+**Contract text → Structured clauses → Risk intelligence → Business-ready insights**
 
 ---
 
-## ⚙️ Technical Implementation
+## 📋 Technical Implementation
 
 ### Model Configuration
+
 - **Model:** Gemini 2.5 Flash Lite
-- **Retries:** 5 (exponential backoff)
-- **Handled Errors:** 429, 500, 503, 504
+- **Retry Configuration:** 5 attempts with exponential backoff
+- **HTTP Status Codes Handled:** 429, 500, 503, 504
 
----
+### Agent Definitions
 
-### Agent Outputs
-
-#### Extractor Agent
+**1. Extractor Agent**
 - Output: JSON array of clauses
-- Categories:
-  - payment
-  - termination
-  - liability
-  - IP
-  - confidentiality
-  - renewal
-  - indemnification
-  - warranty
-  - general
+- Categories: payment, termination, liability, IP, confidentiality, renewal, indemnification, warranty, general
+- Tools: `artifacts_tool`, `memory_tool`
 
-#### Risk Analyst Agent
+**2. Risk Analyst Agent**
 - Output: JSON array with risk assessments
-- Risk levels: `low`, `medium`, `high`
-- Analysis factors:
-  - One-sided terms
-  - Unlimited liability
-  - Auto-renewals
-  - Penalties
-  - IP ownership risks
+- Risk Levels: low, medium, high
+- Analysis Factors: One-sided terms, unlimited liability/indemnity, automatic renewal, penalties, perpetual IP rights
+- Tools: `memory_tool`, `search_tool`
 
-#### Reporter Agent
+**3. Reporter Agent**
 - Output: Executive summary
-- Structure:
+- Report Structure:
   - Overall risk rating
-  - Contract overview (4–6 sentences)
-  - Top critical issues (3–5 bullets)
-  - Negotiation recommendations / redlines
+  - Contract overview (4-6 sentences)
+  - Top critical issues (3-5 bullets)
+  - Negotiation recommendations/redlines
+- Tools: `memory_tool`
 
----
-
-## 🖼️ System Mind Map
-
-![ClauseIQ Architecture Mindmap](https://storage.googleapis.com/kaggle-writeups/47612/media/ff460f4202ba8871414a9f4f218722a2.png)
-
----
-
-## 🎥 YouTube Demo
-
-📺 **Watch the full demo here:**  
-https://youtu.be/k825KadzE4M
-
----
-
-## 📈 Usage Flow
-
-1. Upload a contract PDF via ADK Web interface  
-2. Ask:  
-   > *Analyze this contract and summarize the risks*  
-3. Follow-up questions:
-   - *Which clauses are high risk and why?*
-   - *What should we renegotiate before signing?*
-   - *Explain the indemnification clause*
-
-ClauseIQ maintains memory across the session, so answers remain grounded in the uploaded document.
+**4. Root Agent**
+- Role: User-facing coordinator
+- Workflow:
+  1. Call `extractor_agent` to obtain clauses
+  2. Call `risk_analyst_agent` to assess risks
+  3. Call `reporter_agent` to generate summary
+- Tools: `artifacts_tool`, `memory_tool`, AgentTools for all sub-agents
 
 ---
 
 ## 🔧 Setup Instructions
 
 ### Requirements
+
 ```bash
 pip install google-adk google-genai pymupdf
+```
+
+### Environment Configuration
+
+```python
+import os
+
+os.environ["GOOGLE_API_KEY"] = "your_api_key"
+os.environ["GOOGLE_GENAI_USE_VERTEXAI"] = "FALSE"
+```
+
+### Creating the Agent
+
+```bash
+adk create clauseiq_agent --model gemini-2.5-flash-lite --api_key $GOOGLE_API_KEY
+```
+
+### Running ADK Web Interface
+
+```bash
+adk web --url_prefix {url_prefix}
+```
+
+---
+
+## 📊 Usage Example
+
+1. Upload a contract PDF through ADK Web interface
+2. Ask: **"Analyze this contract and summarize the risks"**
+3. Follow-up queries:
+   - "Which clauses are high risk and why?"
+   - "What should we renegotiate before signing?"
+   - "Explain the indemnification clause"
+
+The system maintains session memory, so follow-up questions are answered based on the already-processed contract data without re-extraction.
+
+---
+
+## 🚀 Value Statement
+
+ClauseIQ **reduces contract review time from hours to minutes** while improving clarity and risk awareness. It empowers founders, procurement teams, and legal-ops professionals to make confident decisions without requiring a full legal review for every document.
+
+### Key Benefits
+
+- ⏱ **Time Savings** – Review contracts in minutes instead of hours
+- 📉 **Risk Reduction** – Identify hidden liabilities automatically
+- 📈 **Scalability** – Handle more contracts without increasing headcount
+- 🧠 **Intelligence** – Data-driven insights for better negotiation
+
+---
+
+## 🔮 Future Enhancements
+
+With more time, the next evolution would add a **Negotiation Agent** to automatically recommend redlines and generate counter-proposal text — turning contract analysis and contract negotiation into a unified AI-driven workflow.
+
+---
+
+## 📌 Conclusion
+
+ClauseIQ demonstrates how multi-agent systems can transform legal and business processes. Instead of relying on a single general model, ClauseIQ divides the complex task of contract review into focused subtasks handled by dedicated agents — extraction, risk evaluation, and executive summarization — coordinated by a Root Agent.
+
+Running on ADK Web, the system supports interactive review: users upload a contract, receive immediate insights, and ask follow-up questions without reprocessing the PDF. This modular architecture makes the system scalable, reusable, and easy to extend.
+
+---
+
+## 📄 License
+
+This project is released under the **Creative Commons Attribution 4.0 International (CC BY 4.0)** license.
+
+---
+
+## 👨‍💻 Author
+
+**Nitin Dave**
+
+- Kaggle: [@nitindave](https://www.kaggle.com/nitindave)
+
+---
+
+## 🔗 Quick Links
+
+| Resource | Link |
+|----------|------|
+| 📓 **Kaggle Notebook** | [ClauseIQ Final Version](https://www.kaggle.com/code/nitindave/clauseiq-finalversion) |
+| 🎥 **YouTube Demo** | [Watch Demo](https://youtu.be/k825KadzE4M) |
+| 📝 **Kaggle Writeup** | [Competition Entry](https://www.kaggle.com/competitions/agents-intensive-capstone-project/writeups/new-writeup-1764494504542) |
+| 🏆 **Competition Track** | Enterprise Agents – Agents Intensive Capstone Project |
